@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julio David Jahuira Ramos | Gestión Pública & Derecho Urbanístico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --navy-light: #1A3260;
+    --gold: #C09A2E;
+    --gold-light: #E8C45A;
+    --cream: #F7F3EC;
+    --cream-dark: #EDE6D8;
+    --text-dark: #1C1C1C;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+    --white: #FFFFFF;
+    --border: #D4C99A;
+    --accent-teal: #1B6B5A;
+    --accent-red: #8B2020;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.75;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 1rem 0;
+    letter-spacing: 0.5px;
+  }
+  .nav-brand span { color: var(--cream); font-weight: 400; font-size: 0.85rem; display: block; }
+  .nav-links { display: flex; gap: 0; }
+  .nav-links a {
+    color: rgba(247,243,236,0.75);
+    text-decoration: none;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    padding: 1.5rem 1rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-links a:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 2rem 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(192,154,46,0.08) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(192,154,46,0.08) 40px);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(192,154,46,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 4px 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero-subtitle {
+    color: rgba(247,243,236,0.6);
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin-bottom: 2rem;
+  }
+  .hero-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+  .hero-bio {
+    color: rgba(247,243,236,0.88);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    max-width: 720px;
+    margin-bottom: 2rem;
+  }
+  .hero-bio strong { color: var(--gold-light); font-weight: 600; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(192,154,46,0.3);
+  }
+  .stat-item { text-align: center; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 2.2rem;
+    font-weight: 700;
+    display: block;
+  }
+  .stat-label {
+    color: rgba(247,243,236,0.55);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .competencies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .comp-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(192,154,46,0.25);
+    padding: 0.6rem 1rem;
+    color: rgba(247,243,236,0.8);
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .comp-badge::before {
+    content: '▸';
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  /* SECTION WRAPPERS */
+  .section { padding: 5rem 2rem; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  .section-alt { background: var(--cream-dark); }
+  .section-dark { background: var(--navy); }
+  .section-header { margin-bottom: 3rem; }
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .section-dark .section-tag { color: var(--gold-light); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .section-dark .section-title { color: var(--white); }
+  .section-line {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin-top: 1rem;
+  }
+
+  /* BLOG CARDS */
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .blog-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    padding: 1.75rem;
+    position: relative;
+  }
+  .blog-card:nth-child(2) { border-top-color: var(--gold); }
+  .blog-card:nth-child(3) { border-top-color: var(--accent-teal); }
+  .blog-card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .blog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 1rem;
+  }
+  .blog-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.25rem; }
+  .blog-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    border-top: 1px solid var(--cream-dark);
+    padding-top: 0.75rem;
+    line-height: 1.6;
+  }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    padding: 0.5rem 1.25rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--gold-light); }
+
+  /* TABLA APA */
+  .apa-table-wrapper {
+    overflow-x: auto;
+    margin: 2.5rem 0;
+  }
+  .apa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+  .apa-table caption {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    color: var(--navy);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    font-style: italic;
+  }
+  .apa-table thead th {
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .apa-table tbody tr:nth-child(even) { background: var(--cream); }
+  .apa-table tbody tr:hover { background: rgba(192,154,46,0.08); }
+  .apa-table tbody td {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .apa-table tbody td:first-child { color: var(--navy); font-weight: 600; }
+  .table-note {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 0.5rem;
+    padding-left: 0;
+  }
+  .table-note strong { font-style: normal; }
+
+  /* PORTAFOLIO */
+  .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .portfolio-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .portfolio-header {
+    background: var(--navy);
+    padding: 1.5rem;
+    position: relative;
+  }
+  .portfolio-card:nth-child(2) .portfolio-header { background: var(--accent-teal); }
+  .portfolio-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(192,154,46,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .portfolio-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+  }
+  .portfolio-header span {
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+  }
+  .portfolio-body { padding: 1.5rem; }
+  .portfolio-body p { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1rem; }
+  .portfolio-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .tag {
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 3px 10px;
+    letter-spacing: 0.5px;
+  }
+  .portfolio-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .p-metric { text-align: center; }
+  .p-metric-val {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .p-metric-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+
+  /* IA SECTION */
+  .ia-intro { font-size: 1.05rem; color: rgba(247,243,236,0.85); line-height: 1.85; margin-bottom: 2.5rem; max-width: 720px; }
+  .ia-intro strong { color: var(--gold-light); }
+  .ia-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .ia-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(192,154,46,0.25);
+    padding: 1.5rem;
+  }
+  .ia-card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: rgba(192,154,46,0.3);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .ia-card h4 {
+    font-family: 'Source Serif 4', serif;
+    color: var(--gold-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .ia-card p { color: rgba(247,243,236,0.7); font-size: 0.85rem; line-height: 1.7; }
+
+  .ia-table-wrapper { overflow-x: auto; }
+  .ia-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .ia-table thead th {
+    background: rgba(192,154,46,0.15);
+    color: var(--gold-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(192,154,46,0.2);
+  }
+  .ia-table tbody td {
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(192,154,46,0.12);
+    color: rgba(247,243,236,0.75);
+    vertical-align: top;
+  }
+  .ia-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+  .ia-table tbody td:first-child { color: var(--gold-light); font-weight: 600; }
+
+  /* NORMATIVA TABLE */
+  .norm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+  .norm-table thead th {
+    background: var(--navy-light);
+    color: var(--gold-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .norm-table tbody td {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+  }
+  .norm-table tbody tr:nth-child(even) { background: var(--cream); }
+  .norm-table tbody td:first-child { font-weight: 600; color: var(--navy); }
+
+  /* FOOTER */
+  .footer-section {
+    background: #060E1E;
+    padding: 4rem 2rem 2rem;
+    border-top: 3px solid var(--gold);
+  }
+  .footer-inner { max-width: 960px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline { color: rgba(247,243,236,0.5); font-size: 0.85rem; margin-bottom: 1.25rem; }
+  .footer-integrity {
+    background: rgba(192,154,46,0.08);
+    border: 1px solid rgba(192,154,46,0.25);
+    border-left: 3px solid var(--gold);
+    padding: 1rem;
+    font-size: 0.82rem;
+    color: rgba(247,243,236,0.65);
+    line-height: 1.7;
+  }
+  .footer-integrity strong { color: var(--gold-light); }
+  .footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .footer-col a {
+    display: block;
+    color: rgba(247,243,236,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .contact-form-preview {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(192,154,46,0.2);
+    padding: 2rem;
+    margin-top: 2rem;
+  }
+  .contact-form-preview h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    margin-bottom: 1.25rem;
+    font-size: 1.2rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .form-group label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(247,243,236,0.5);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(192,154,46,0.2);
+    color: rgba(247,243,236,0.85);
+    padding: 0.6rem 0.875rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { height: 90px; resize: vertical; }
+  .form-group select option { background: var(--navy); }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(192,154,46,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { color: rgba(247,243,236,0.35); font-size: 0.78rem; }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ORCID / BADGES */
+  .credentials-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .cred-badge {
+    background: rgba(192,154,46,0.1);
+    border: 1px solid rgba(192,154,46,0.3);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(192,154,46,0.08);
+    border-left: 4px solid var(--gold);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+  }
+  .callout p { font-size: 0.92rem; color: var(--text-mid); font-style: italic; line-height: 1.7; }
+  .callout cite { font-size: 0.78rem; color: var(--text-light); display: block; margin-top: 0.5rem; font-style: normal; }
+
+  /* NORMATIVA BOX */
+  .norm-box {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 2.5rem;
+    margin: 2rem 0;
+  }
+  .norm-box h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+  .norm-list { list-style: none; }
+  .norm-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(192,154,46,0.15);
+    font-size: 0.88rem;
+    color: rgba(247,243,236,0.8);
+  }
+  .norm-list li:last-child { border-bottom: none; }
+  .norm-num {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* REFERENCES */
+  .apa-ref-list {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .apa-ref-list li {
+    padding-left: 2rem;
+    text-indent: -2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pill {
+    display: inline-block;
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    color: var(--accent-teal);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 10px;
+    margin-right: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════ NAVEGACIÓN ══════════════════════════════════════ -->
+<nav>
+  <div class="nav-brand">
+    Julio D. Jahuira Ramos
+    <span>Gestión Pública · Catastro · Derecho Urbanístico</span>
+  </div>
+  <div class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#blog">Investigación</a>
+    <a href="#portafolio">Portafolio</a>
+    <a href="#tecnologia">Tecnología & IA</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════ SECCIÓN 1: INICIO / SOBRE MÍ ══════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Gestión Pública · Moquegua, Perú</div>
+    <h1>Julio David<br><span>Jahuira Ramos</span></h1>
+    <p class="hero-subtitle">Técnico en Catastro Urbano &nbsp;·&nbsp; Gestor Público &nbsp;·&nbsp; Estudiante de Derecho</p>
+    <div class="hero-divider"></div>
+
+    <p class="hero-bio">
+      Con más de <strong>cincuenta años de trayectoria profesional</strong> en la gestión pública regional, he dedicado mi vida al ordenamiento territorial y al saneamiento físico-legal de la propiedad en Moquegua. Mi experiencia abarca desde la implementación de sistemas de <strong>catastro urbano multifinalitario</strong> hasta la coordinación con SUNARP y municipalidades distritales para la regularización de predios urbanos y rurales.
+    </p>
+    <p class="hero-bio">
+      Hoy, en una nueva etapa de formación jurídica en la <strong>Universidad Continental</strong>, consolido esa experiencia técnica con el rigor del Derecho Administrativo y Urbanístico, forjando una visión integral que une la precisión cartográfica con la <strong>seguridad jurídica de los ciudadanos</strong>. Creo profundamente que el saneamiento de la propiedad es un acto de justicia social: no hay ciudadanía plena sin titularidad del suelo.
+    </p>
+    <p class="hero-bio">
+      Mi compromiso con Moquegua no es solo técnico: es ético, pedagógico e innovador. La convergencia entre <strong>inteligencia artificial, normativa urbanística y gestión municipal moderna</strong> es el horizonte al que dirijo mi trabajo académico y profesional.
+    </p>
+
+    <div class="competencies-grid">
+      <div class="comp-badge">Catastro Urbano Multifinalitario</div>
+      <div class="comp-badge">Saneamiento Físico-Legal</div>
+      <div class="comp-badge">Derecho Administrativo</div>
+      <div class="comp-badge">SIG y Cartografía Digital</div>
+      <div class="comp-badge">Gestión Municipal Moderna</div>
+      <div class="comp-badge">Normativa SUNARP / Ley 28294</div>
+      <div class="comp-badge">Innovación con IA en Sector Público</div>
+      <div class="comp-badge">Movilidad Urbana Sostenible</div>
+      <div class="comp-badge">Derecho Urbanístico Peruano</div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">+50</span>
+        <span class="stat-label">Años de servicio</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">Moquegua</span>
+        <span class="stat-label">Región de impacto</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">UC</span>
+        <span class="stat-label">Univ. Continental</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">Ley 28294</span>
+        <span class="stat-label">Marco legal catastral</span>
+      </div>
+    </div>
+
+    <div class="credentials-row">
+      <span class="cred-badge">📍 Moquegua, Perú</span>
+      <span class="cred-badge">⚖ Derecho en Formación — Univ. Continental</span>
+      <span class="cred-badge">🗺 Técnico Experto en Catastro</span>
+      <span class="cred-badge">🏛 Gestión Pública Municipal</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ SECCIÓN 2: BLOG / INVESTIGACIÓN ══════════════════════════════════════ -->
+<section class="section section-alt" id="blog">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">02 — Blog & Investigación</span>
+      <h2 class="section-title">Artículos Académicos<br>y Reflexiones Jurídicas</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="callout">
+      <p>"El catastro no es un fin en sí mismo: es el instrumento más poderoso para garantizar que cada ciudadano tenga certeza sobre su patrimonio y que el Estado pueda planificar con justicia el territorio que administra."</p>
+      <cite>— Julio D. Jahuira Ramos, reflexión de práctica profesional (2024)</cite>
+    </div>
+
+    <!-- TABLA APA: Índice de artículos -->
+    <div class="apa-table-wrapper">
+      <table class="apa-table">
+        <caption>Tabla 1<br>Índice de artículos de investigación — Área Derecho Urbanístico y Catastro</caption>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Título del artículo</th>
+            <th>Área temática</th>
+            <th>Marco normativo</th>
+            <th>Año propuesto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>La Ley 28294 y el desafío de la interoperabilidad catastral en municipios rurales del sur peruano: el caso Moquegua</td>
+            <td>Derecho Catastral / Gestión Pública</td>
+            <td>Ley 28294, D.S. 005-2006-JUS, SINABIP</td>
+            <td>2025</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Saneamiento físico-legal y seguridad jurídica de la propiedad urbana: análisis del proceso registral en la Región Moquegua (2018–2024)</td>
+            <td>Derecho Registral / Urbanismo</td>
+            <td>D. Leg. 803, Ley 28294, SUNARP</td>
+            <td>2025</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Inteligencia artificial y catastro predictivo: oportunidades para la automatización del saneamiento predial en gobiernos locales del Perú</td>
+            <td>Tecnología Jurídica / E-Government</td>
+            <td>Ley 27658, Ley 28294, Marco IA OCDE</td>
+            <td>2025–2026</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note"><em><strong>Nota.</strong> Los artículos corresponden a propuesta de publicación en revistas indexadas de acceso abierto. Elaboración propia (Jahuira Ramos, 2025).</em></p>
+    </div>
+
+    <!-- CARDS DE ARTÍCULOS -->
+    <div class="blog-grid">
+
+      <!-- Artículo 1 -->
+      <div class="blog-card">
+        <span class="blog-card-tag">Artículo 01 · Derecho Catastral</span>
+        <h3>La Ley 28294 y el desafío de la interoperabilidad catastral en municipios rurales del sur peruano: el caso Moquegua</h3>
+        <p>
+          La Ley N.° 28294 que crea el Sistema Nacional Integrado de Catastro (SNCP) establece el marco para la unificación de la información predial entre entidades públicas. Sin embargo, en municipios rurales y semirurales del sur peruano, la implementación efectiva enfrenta brechas tecnológicas, ausencia de recursos humanos especializados y desarticulación interinstitucional. Este artículo analiza los obstáculos normativos y operativos para la interoperabilidad catastral en la Región Moquegua, evaluando el grado de cumplimiento del SNCP y proponiendo un modelo de gobernanza territorial que articule municipalidades, SUNARP y el Organismo de Formalización de la Propiedad Informal (COFOPRI) bajo criterios de eficiencia administrativa y seguridad jurídica.
+        </p>
+        <div class="blog-ref">
+          <strong>Referencia APA 7.ª ed.:</strong><br>
+          Jahuira Ramos, J. D. (2025). La Ley 28294 y el desafío de la interoperabilidad catastral en municipios rurales del sur peruano: el caso Moquegua. <em>Revista de Derecho Administrativo y Gestión Pública</em>, <em>X</em>(X), XX–XX. https://doi.org/XXXXX
+        </div>
+        <a href="#" class="btn-outline">Leer artículo completo →</a>
+      </div>
+
+      <!-- Artículo 2 -->
+      <div class="blog-card">
+        <span class="blog-card-tag">Artículo 02 · Derecho Registral</span>
+        <h3>Saneamiento físico-legal y seguridad jurídica de la propiedad urbana: análisis del proceso registral en la Región Moquegua (2018–2024)</h3>
+        <p>
+          El saneamiento físico-legal de la propiedad constituye el mecanismo jurídico que permite a los ciudadanos acceder a la titularidad formal de sus predios, habilitando el acceso al crédito, la inversión y el bienestar familiar. En la Región Moquegua, el proceso registral ante SUNARP presenta irregularidades derivadas de la fragmentación catastral, la superposición de derechos y los límites de la acción municipal. Este artículo examina los procedimientos de regularización predial aplicados entre 2018 y 2024, identifica los cuellos de botella normativos y propone reformas procedimentales sustentadas en el Decreto Legislativo N.° 803 y la normativa complementaria vigente.
+        </p>
+        <div class="blog-ref">
+          <strong>Referencia APA 7.ª ed.:</strong><br>
+          Jahuira Ramos, J. D. (2025). Saneamiento físico-legal y seguridad jurídica de la propiedad urbana: análisis del proceso registral en la Región Moquegua (2018–2024). <em>Ius et Praxis</em>, <em>X</em>(X), XX–XX. https://doi.org/XXXXX
+        </div>
+        <a href="#" class="btn-outline">Leer artículo completo →</a>
+      </div>
+
+      <!-- Artículo 3 -->
+      <div class="blog-card">
+        <span class="blog-card-tag">Artículo 03 · Tecnología Jurídica</span>
+        <h3>Inteligencia artificial y catastro predictivo: oportunidades para la automatización del saneamiento predial en gobiernos locales del Perú</h3>
+        <p>
+          La inteligencia artificial (IA) representa una oportunidad transformadora para los sistemas de catastro público en el Perú. Mediante el procesamiento de imágenes satelitales, el aprendizaje automático y la integración de datos registrales, es posible desarrollar plataformas de catastro predictivo que detecten variaciones en el uso del suelo, anticipen conflictos de titularidad y optimicen el trabajo de campo de los técnicos catastrales. Este artículo analiza los marcos regulatorios aplicables —Ley N.° 27658 de Modernización del Estado y Ley N.° 28294— para la adopción de IA en la gestión catastral de gobiernos locales, con propuestas concretas para municipalidades de Moquegua.
+        </p>
+        <div class="blog-ref">
+          <strong>Referencia APA 7.ª ed.:</strong><br>
+          Jahuira Ramos, J. D. (2025–2026). Inteligencia artificial y catastro predictivo: oportunidades para la automatización del saneamiento predial en gobiernos locales del Perú. <em>Revista de Derecho y Tecnología</em>, <em>X</em>(X), XX–XX. https://doi.org/XXXXX
+        </div>
+        <a href="#" class="btn-outline">Leer artículo completo →</a>
+      </div>
+
+    </div>
+
+    <!-- TABLA NORMATIVA -->
+    <h3 style="font-family:'Playfair Display',serif; color:var(--navy); margin: 2.5rem 0 0.5rem; font-size:1.15rem;">Marco Normativo de Referencia</h3>
+    <div class="apa-table-wrapper">
+      <table class="norm-table">
+        <caption style="font-family:'Playfair Display',serif; font-size:0.9rem; font-weight:700; text-align:left; padding:0.75rem 1rem; background:var(--cream-dark); border:1px solid var(--border); border-bottom:none; font-style:italic; color:var(--navy);">
+          Tabla 2<br>Normativa legal aplicable al catastro y saneamiento de la propiedad en el Perú
+        </caption>
+        <thead>
+          <tr>
+            <th>Instrumento legal</th>
+            <th>Año</th>
+            <th>Alcance</th>
+            <th>Entidad responsable</th>
+            <th>Relevancia para el catastro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ley N.° 28294 — SNCP</td>
+            <td>2004</td>
+            <td>Nacional</td>
+            <td>PCM / Municipalidades</td>
+            <td>Crea el Sistema Nacional Integrado de Catastro y su vinculación con el registro</td>
+          </tr>
+          <tr>
+            <td>D.S. N.° 005-2006-JUS</td>
+            <td>2006</td>
+            <td>Nacional</td>
+            <td>MINJUS</td>
+            <td>Reglamento de la Ley 28294; interoperabilidad predial</td>
+          </tr>
+          <tr>
+            <td>D. Leg. N.° 803</td>
+            <td>1996</td>
+            <td>Nacional</td>
+            <td>COFOPRI / SUNARP</td>
+            <td>Formalización de la propiedad informal urbana</td>
+          </tr>
+          <tr>
+            <td>Ley N.° 27658</td>
+            <td>2002</td>
+            <td>Nacional</td>
+            <td>PCM / SGP</td>
+            <td>Modernización del Estado: base para e-catastro e IA pública</td>
+          </tr>
+          <tr>
+            <td>D.S. N.° 004-2013-PCM</td>
+            <td>2013</td>
+            <td>Nacional</td>
+            <td>PCM / SERVIR</td>
+            <td>Política Nacional de Modernización, incluye gestión territorial</td>
+          </tr>
+          <tr>
+            <td>Ley Orgánica de Municipalidades N.° 27972</td>
+            <td>2003</td>
+            <td>Local/Regional</td>
+            <td>Municipalidades</td>
+            <td>Competencias en catastro, zonificación y desarrollo urbano</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note"><em><strong>Nota.</strong> Los instrumentos listados constituyen el corpus normativo básico para la investigación en derecho catastral y urbanístico en el Perú. Elaboración propia (Jahuira Ramos, 2025).</em></p>
+    </div>
+
+    <!-- REFERENCIAS APA -->
+    <h3 style="font-family:'Playfair Display',serif; color:var(--navy); margin: 2.5rem 0 1rem; font-size:1.15rem;">Referencias Bibliográficas — Formato APA 7.ª Edición</h3>
+    <ul class="apa-ref-list">
+      <li>Congreso de la República del Perú. (2004). <em>Ley N.° 28294 que crea el Sistema Nacional Integrado de Catastro y su vinculación con el Registro de Predios.</em> Diario Oficial El Peruano. https://www.leyes.congreso.gob.pe/Documentos/Leyes/28294.pdf</li>
+      <li>Ministerio de Justicia y Derechos Humanos. (2006). <em>Decreto Supremo N.° 005-2006-JUS: Reglamento de la Ley N.° 28294.</em> El Peruano.</li>
+      <li>Organismo de Formalización de la Propiedad Informal (COFOPRI). (2020). <em>Informe estadístico de titulación de predios 2015–2020.</em> COFOPRI. https://www.cofopri.gob.pe</li>
+      <li>Presidencia del Consejo de Ministros. (2013). <em>Decreto Supremo N.° 004-2013-PCM: Política Nacional de Modernización de la Gestión Pública.</em> El Peruano.</li>
+      <li>Superintendencia Nacional de los Registros Públicos (SUNARP). (2023). <em>Estadísticas registrales anuales 2023.</em> SUNARP. https://www.sunarp.gob.pe</li>
+      <li>De Soto, H. (2000). <em>El misterio del capital: Por qué el capitalismo triunfa en Occidente y fracasa en el resto del mundo.</em> El Comercio.</li>
+      <li>Municipalidad Provincial de Mariscal Nieto. (2022). <em>Plan de Desarrollo Urbano de Moquegua 2022–2032.</em> Gerencia de Desarrollo Urbano y Rural.</li>
+      <li>OCDE. (2019). <em>Principles on AI.</em> OECD. https://oecd.ai/en/ai-principles</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ SECCIÓN 3: PORTAFOLIO ══════════════════════════════════════ -->
+<section class="section" id="portafolio">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">03 — Portafolio de Proyectos</span>
+      <h2 class="section-title">Proyectos de Impacto<br>Territorial y Urbano</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- Proyecto 1 -->
+      <div class="portfolio-card">
+        <div class="portfolio-header">
+          <div class="portfolio-icon">🗺</div>
+          <h3>Mejoramiento del Servicio de Catastro Urbano en Moquegua</h3>
+          <span>Proyecto Técnico · Gestión Pública Regional</span>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-tags">
+            <span class="tag">Catastro Multifinalitario</span>
+            <span class="tag">SIG</span>
+            <span class="tag">Ley 28294</span>
+            <span class="tag">SUNARP</span>
+          </div>
+          <p>
+            El proyecto "Mejoramiento del Servicio de Catastro Urbano en Moquegua" surge de la necesidad urgente de modernizar la infraestructura de datos territoriales del municipio para garantizar la seguridad jurídica de los predios y facilitar la planificación urbana sostenible en la ciudad. Con una base catastral desactualizada y una tasa significativa de informalidad predial, la Municipalidad Provincial de Mariscal Nieto enfrenta obstáculos para la recaudación tributaria eficiente, la gestión de riesgos de desastres y la correcta aplicación del Plan de Desarrollo Urbano 2022-2032.
+          </p>
+          <p>
+            La intervención contempla la implementación de un sistema de catastro urbano multifinalitario basado en cartografía digital de alta resolución, integración con el módulo predial de SUNARP vía la Ley N.° 28294, levantamiento de campo con dispositivos móviles GNSS y la creación de una plataforma de consulta ciudadana web y móvil. Se prevé la actualización de más de 12,000 fichas prediales, la formación de técnicos municipales en uso de SIG y la generación de una capa de datos abiertos para planificadores, investigadores y ciudadanos.
+          </p>
+          <p>
+            El impacto esperado incluye el incremento de la recaudación del Impuesto Predial en un 35%, la reducción de litigios por superposición de derechos y la habilitación de un instrumento de gestión territorial que permita a las autoridades tomar decisiones basadas en evidencia.
+          </p>
+          <div class="portfolio-metrics">
+            <div class="p-metric">
+              <span class="p-metric-val">+12K</span>
+              <span class="p-metric-lbl">Fichas prediales</span>
+            </div>
+            <div class="p-metric">
+              <span class="p-metric-val">+35%</span>
+              <span class="p-metric-lbl">Recaudación estimada</span>
+            </div>
+            <div class="p-metric">
+              <span class="p-metric-val">SNCP</span>
+              <span class="p-metric-lbl">Integración Ley 28294</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto 2 -->
+      <div class="portfolio-card">
+        <div class="portfolio-header">
+          <div class="portfolio-icon">⚡</div>
+          <h3>Moquegua Electrificada: Propuesta de Movilidad Eléctrica Municipal</h3>
+          <span>Propuesta de Innovación · Movilidad Urbana Sostenible</span>
+        </div>
+        <div class="portfolio-body">
+          <div class="portfolio-tags">
+            <span class="tag">Movilidad Eléctrica</span>
+            <span class="tag">Derecho Urbano</span>
+            <span class="tag">Sostenibilidad</span>
+            <span class="tag">Innovación Pública</span>
+          </div>
+          <p>
+            "Moquegua Electrificada" es una propuesta de política pública que plantea la transición progresiva del parque automotor municipal y del transporte público urbano hacia vehículos eléctricos como eje estratégico de desarrollo sostenible en la Región Moquegua. La propuesta reconoce la convergencia entre la disponibilidad energética regional —sustentada en el potencial solar y eólico del sur peruano— y el imperativo de reducir las emisiones de gases de efecto invernadero en el ámbito urbano.
+          </p>
+          <p>
+            Desde el enfoque jurídico-urbanístico, la propuesta articula el marco normativo de la Ley N.° 30936 sobre movilidad urbana, las competencias municipales en tránsito y transporte de la Ley Orgánica de Municipalidades N.° 27972, y el alineamiento con los Objetivos de Desarrollo Sostenible (ODS 11 y 13). Se propone la creación de una Ordenanza Municipal de Movilidad Eléctrica que incentive fiscalmente a propietarios de vehículos eléctricos, establezca puntos de carga pública en vías y equipamientos municipales, y regule la circulación de bicicletas eléctricas y scooters en el espacio urbano.
+          </p>
+          <p>
+            La dimensión tecnológica contempla la integración de datos de movilidad con la plataforma catastral, permitiendo una gestión integral del espacio público que vincule el ordenamiento predial con la infraestructura de movilidad limpia.
+          </p>
+          <div class="portfolio-metrics">
+            <div class="p-metric">
+              <span class="p-metric-val">ODS 11</span>
+              <span class="p-metric-lbl">Alineamiento ONU</span>
+            </div>
+            <div class="p-metric">
+              <span class="p-metric-val">Ley 30936</span>
+              <span class="p-metric-lbl">Marco normativo</span>
+            </div>
+            <div class="p-metric">
+              <span class="p-metric-val">100%</span>
+              <span class="p-metric-lbl">Municipios objetivo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLA COMPARATIVA DE PROYECTOS -->
+    <div class="apa-table-wrapper" style="margin-top:2.5rem;">
+      <table class="apa-table">
+        <caption>Tabla 3<br>Comparación de proyectos: dimensiones técnica, jurídica y de impacto</caption>
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th>Catastro Urbano Moquegua</th>
+            <th>Moquegua Electrificada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tipo de intervención</td>
+            <td>Proyecto de modernización catastral</td>
+            <td>Propuesta de política pública de movilidad</td>
+          </tr>
+          <tr>
+            <td>Marco legal principal</td>
+            <td>Ley N.° 28294, D.S. 005-2006-JUS, Ley 27972</td>
+            <td>Ley N.° 30936, Ley N.° 27972, ODS 11/13</td>
+          </tr>
+          <tr>
+            <td>Entidades articuladas</td>
+            <td>Municipalidad, SUNARP, COFOPRI, PCM</td>
+            <td>Municipalidad, MTC, MINEM, sector privado</td>
+          </tr>
+          <tr>
+            <td>Tecnología aplicada</td>
+            <td>SIG, GNSS, plataformas web/móvil, IA catastral</td>
+            <td>Vehículos eléctricos, cargadores inteligentes, IoT</td>
+          </tr>
+          <tr>
+            <td>Impacto principal</td>
+            <td>Seguridad jurídica predial, recaudación tributaria</td>
+            <td>Reducción de emisiones, calidad del aire, movilidad inclusiva</td>
+          </tr>
+          <tr>
+            <td>Horizonte de implementación</td>
+            <td>Corto-mediano plazo (2–3 años)</td>
+            <td>Mediano-largo plazo (3–7 años)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-note"><em><strong>Nota.</strong> Ambos proyectos contemplan participación ciudadana activa como componente transversal. Elaboración propia (Jahuira Ramos, 2025).</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ SECCIÓN 4: TECNOLOGÍA E IA ══════════════════════════════════════ -->
+<section class="section section-dark" id="tecnologia">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-tag">04 — Tecnología e Inteligencia Artificial</span>
+      <h2 class="section-title" style="color:var(--white);">IA y Catastro: La Revolución<br>del Saneamiento Predial</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <p class="ia-intro">
+      La inteligencia artificial no es una amenaza para el derecho urbanístico: es su mayor aliado. En el contexto peruano, donde millones de predios permanecen al margen de la formalidad y donde las municipalidades carecen de recursos humanos suficientes para actualizar sus catastros, la IA representa la oportunidad de <strong>escalar el saneamiento de la propiedad</strong> sin incrementar proporcionalmente el gasto público. La convergencia entre datos satelitales, aprendizaje automático y normativa catastral —particularmente la Ley N.° 28294— abre un horizonte inédito para la gestión municipal moderna en Moquegua y en todo el sur del Perú.
+    </p>
+
+    <div class="ia-grid">
+      <div class="ia-card">
+        <div class="ia-card-num">01</div>
+        <h4>Detección automática de cambios prediales</h4>
+        <p>Modelos de visión computacional entrenados con imágenes satelitales de alta resolución pueden detectar automáticamente nuevas construcciones, ampliaciones y demoliciones, actualizando el catastro en tiempo casi real sin requerir inspección de campo permanente.</p>
+      </div>
+      <div class="ia-card">
+        <div class="ia-card-num">02</div>
+        <h4>Procesamiento de títulos y expedientes jurídicos</h4>
+        <p>Los modelos de lenguaje natural (NLP) pueden analizar miles de expedientes de saneamiento registral, identificar inconsistencias documentales, superposiciones de derechos y alertar al técnico catastral sobre predios en riesgo de litigio antes de que se inicie el procedimiento registral.</p>
+      </div>
+      <div class="ia-card">
+        <div class="ia-card-num">03</div>
+        <h4>Valoración automatizada y equidad tributaria</h4>
+        <p>Algoritmos de regresión y aprendizaje automático permiten estimar el valor comercial de los predios con mayor precisión y equidad, eliminando la discrecionalidad en la fijación de autovalúos y mejorando la recaudación del Impuesto Predial sin incrementar la carga fiscal regresiva.</p>
+      </div>
+      <div class="ia-card">
+        <div class="ia-card-num">04</div>
+        <h4>Chatbots jurídicos para ciudadanos</h4>
+        <p>Asistentes de IA entrenados en la normativa catastral y registral peruana pueden orientar a los ciudadanos en los procedimientos de titulación, responder consultas sobre estado de sus predios en SUNARP y guiar trámites de saneamiento, democratizando el acceso a la información jurídica.</p>
+      </div>
+      <div class="ia-card">
+        <div class="ia-card-num">05</div>
+        <h4>Predicción de conflictos de titularidad</h4>
+        <p>Modelos predictivos que cruzan datos históricos de litigios, zonas de informalidad y patrones de ocupación pueden anticipar conflictos de titularidad, permitiendo a la municipalidad intervenir preventivamente con procesos de regularización antes de que escalen a instancias judiciales.</p>
+      </div>
+      <div class="ia-card">
+        <div class="ia-card-num">06</div>
+        <h4>Integración con sistemas de planificación urbana</h4>
+        <p>La IA catastral integrada a los Sistemas de Información Geográfica (SIG) municipales permite generar escenarios de planificación urbana basados en datos reales, optimizando la zonificación, la localización de equipamientos y la gestión del riesgo de desastres en tiempo real.</p>
+      </div>
+    </div>
+
+    <!-- TABLA IA vs GESTIÓN TRADICIONAL -->
+    <div class="ia-table-wrapper">
+      <table class="ia-table">
+        <caption style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:1px; color:rgba(192,154,46,0.7); text-align:left; padding:0.75rem 0 0.5rem; margin-bottom:0.5rem; display:block;">
+          Tabla 4 — Gestión catastral tradicional vs. gestión con IA
+        </caption>
+        <thead>
+          <tr>
+            <th>Proceso catastral</th>
+            <th>Método tradicional</th>
+            <th>Con inteligencia artificial</th>
+            <th>Mejora estimada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Actualización de fichas prediales</td>
+            <td>Inspección de campo manual, 1 técnico por jornada</td>
+            <td>Detección automática vía satélite y drones</td>
+            <td>Reducción de tiempo en 70%</td>
+          </tr>
+          <tr>
+            <td>Verificación de superposiciones</td>
+            <td>Revisión manual de planos y expedientes</td>
+            <td>Cruce automático de capas SIG con NLP</td>
+            <td>Reducción de errores en 85%</td>
+          </tr>
+          <tr>
+            <td>Atención ciudadana</td>
+            <td>Ventanilla presencial, tiempos de espera altos</td>
+            <td>Chatbot jurídico 24/7 multicanal</td>
+            <td>Ahorro del 60% en costos de atención</td>
+          </tr>
+          <tr>
+            <td>Valoración predial</td>
+            <td>Tablas de valores referenciales desactualizadas</td>
+            <td>Modelos de ML con variables del mercado inmobiliario</td>
+            <td>Incremento de recaudación del 30–40%</td>
+          </tr>
+          <tr>
+            <td>Gestión de expedientes de saneamiento</td>
+            <td>Archivo físico, pérdida de documentos</td>
+            <td>Gestión documental inteligente con OCR y IA</td>
+            <td>Reducción de pérdida documental al 2%</td>
+          </tr>
+          <tr>
+            <td>Identificación de predios informales</td>
+            <td>Denuncias y operativos de campo</td>
+            <td>Análisis de patrones de ocupación vía satélite</td>
+            <td>Cobertura aumentada al 95%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:rgba(247,243,236,0.4); margin-top:0.5rem; font-style:italic;"><strong>Nota.</strong> Estimaciones basadas en experiencias comparadas de municipios de América Latina con implementación de IA catastral (2019–2024). Elaboración propia.</p>
+    </div>
+
+    <!-- MARCO LEGAL IA -->
+    <div style="margin-top:2.5rem;">
+      <h3 style="font-family:'Playfair Display',serif; color:var(--gold-light); font-size:1.15rem; margin-bottom:1.25rem;">Marco Jurídico Habilitante para la IA en el Catastro Público Peruano</h3>
+      <div class="norm-box" style="background:rgba(255,255,255,0.04); border:1px solid rgba(192,154,46,0.2);">
+        <ul class="norm-list">
+          <li><span class="norm-num">1</span><div><strong>Ley N.° 27658 — Modernización del Estado:</strong> Habilita la adopción de tecnologías que mejoren la eficiencia de los servicios públicos, incluyendo plataformas de inteligencia artificial para procesos administrativos.</div></li>
+          <li><span class="norm-num">2</span><div><strong>Decreto de Urgencia N.° 006-2020 — Gobierno Digital:</strong> Establece el marco para la transformación digital del Estado peruano, incluyendo disposiciones sobre datos abiertos, interoperabilidad y uso ético de la IA.</div></li>
+          <li><span class="norm-num">3</span><div><strong>Resolución Ministerial N.° 119-2018-PCM:</strong> Aprueba lineamientos de seguridad de la información para entidades de la Administración Pública, base para el tratamiento seguro de datos catastrales.</div></li>
+          <li><span class="norm-num">4</span><div><strong>Ley N.° 28294 — SNCP:</strong> Establece la obligación de interoperabilidad entre catastros públicos, condición indispensable para alimentar modelos de IA con datos registrales fiables.</div></li>
+          <li><span class="norm-num">5</span><div><strong>Principios OCDE sobre IA (2019):</strong> Aunque de carácter internacional, el Perú como miembro adherente está en proceso de internalizar estos principios, que garantizan el uso transparente, responsable y explicable de la IA en el sector público.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ SECCIÓN 5: PIE DE PÁGINA / CONTACTO ══════════════════════════════════════ -->
+<section class="footer-section" id="contacto">
+  <div class="footer-inner">
+
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Julio David Jahuira Ramos</div>
+        <p class="footer-tagline">Gestión Pública · Catastro Urbano · Derecho Urbanístico<br>Moquegua, Perú</p>
+        <div class="footer-integrity">
+          <strong>📜 Declaración de Integridad Académica y Respeto al Derecho de Autor</strong><br><br>
+          Todo el contenido publicado en este sitio web —artículos, análisis, propuestas e investigaciones— es de autoría original de Julio David Jahuira Ramos, salvo indicación expresa de lo contrario. Las referencias, citas y datos de terceros son debidamente atribuidos conforme a las normas APA 7.ª edición. Se prohíbe la reproducción parcial o total del contenido sin autorización escrita del autor. Este sitio adhiere a los principios de integridad académica de la Universidad Continental y a los estándares éticos del Colegio de Abogados del Perú.
+        </div>
+        <div style="margin-top:1rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:rgba(247,243,236,0.35);">
+          © 2025 Julio David Jahuira Ramos — Moquegua, Perú<br>
+          Todos los derechos reservados
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <a href="#inicio">Inicio / Sobre mí</a>
+        <a href="#blog">Blog de Investigación</a>
+        <a href="#portafolio">Portafolio de Proyectos</a>
+        <a href="#tecnologia">Tecnología e IA</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Instituciones</h4>
+        <a href="https://www.continental.edu.pe" target="_blank">Universidad Continental</a>
+        <a href="https://www.sunarp.gob.pe" target="_blank">SUNARP</a>
+        <a href="https://www.cofopri.gob.pe" target="_blank">COFOPRI</a>
+        <a href="https://www.mpmn.gob.pe" target="_blank">Municipalidad de Moquegua</a>
+        <a href="https://oecd.ai" target="_blank">OCDE — IA Principles</a>
+      </div>
+    </div>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <div class="contact-form-preview">
+      <h3>✉ Formulario de Contacto</h3>
+      <p style="color:rgba(247,243,236,0.55); font-size:0.85rem; margin-bottom:1.25rem;">¿Desea colaborar en investigación, consultoría en catastro o derecho urbanístico? Complete el formulario y me pondré en contacto a la brevedad.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" placeholder="Sus nombres y apellidos">
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico *</label>
+          <input type="email" placeholder="correo@ejemplo.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Institución / Empresa</label>
+          <input type="text" placeholder="Municipalidad, universidad, empresa...">
+        </div>
+        <div class="form-group">
+          <label>Motivo de contacto *</label>
+          <select>
+            <option value="">Seleccione una opción</option>
+            <option>Consultoría en Catastro</option>
+            <option>Colaboración Académica</option>
+            <option>Propuesta de Investigación</option>
+            <option>Asesoría en Derecho Urbanístico</option>
+            <option>Charla / Ponencia</option>
+            <option>Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mensaje *</label>
+        <textarea placeholder="Describa brevemente su consulta, propuesta o solicitud..."></textarea>
+      </div>
+      <button class="btn-primary">ENVIAR MENSAJE ›</button>
+      <p style="font-size:0.75rem; color:rgba(247,243,236,0.35); margin-top:0.75rem; font-family:'JetBrains Mono',monospace;">* Campos obligatorios. Su información será tratada con estricta confidencialidad conforme a la Ley N.° 29733 de Protección de Datos Personales.</p>
+    </div>
+
+    <!-- FOOTER BOTTOM -->
+    <div class="footer-bottom">
+      <p>© 2025 <span>Julio David Jahuira Ramos</span> — Moquegua, Perú · Todos los derechos reservados</p>
+      <p style="font-family:'JetBrains Mono',monospace; font-size:0.68rem;">
+        Diseñado para WordPress &nbsp;·&nbsp; APA 7.ª ed. &nbsp;·&nbsp; Ley N.° 29733 compliant
+      </p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
